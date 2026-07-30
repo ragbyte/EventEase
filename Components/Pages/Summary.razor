@@ -1,0 +1,65 @@
+﻿@page "/summary"
+
+@using EventEase.Services
+@inject UserStateService UserStateService
+@inject AttendanceService AttendanceService
+
+<PageTitle>Summary</PageTitle>
+
+<h3>Registration Summary</h3>
+
+@if (UserStateService.CurrentUser == null)
+{
+    <div class="alert alert-warning">
+        No user has registered yet.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            Current Registered User
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>Name:</strong> @UserStateService.CurrentUser.Name</p>
+
+            <p><strong>Email:</strong> @UserStateService.CurrentUser.Email</p>
+
+            <p><strong>Department:</strong> @UserStateService.CurrentUser.Department</p>
+
+            <p><strong>Phone:</strong> @UserStateService.CurrentUser.Phone</p>
+
+            <p><strong>Event:</strong> @UserStateService.CurrentUser.EventName</p>
+
+        </div>
+    </div>
+
+    <br />
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            Statistics
+        </div>
+
+        <div class="card-body">
+
+            <h5>
+                Total Registrations:
+                @AttendanceService.GetRegistrations().Count
+            </h5>
+
+            <h5>
+                Present:
+                @AttendanceService.GetRegistrations().Count(x => x.Present)
+            </h5>
+
+            <h5>
+                Absent:
+                @(AttendanceService.GetRegistrations().Count - AttendanceService.GetRegistrations().Count(x => x.Present))
+            </h5>
+
+        </div>
+    </div>
+}

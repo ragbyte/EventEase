@@ -1,0 +1,46 @@
+﻿@page "/attendance"
+
+@using EventEase.Models
+@using EventEase.Services
+
+@inject AttendanceService AttendanceService
+
+<PageTitle>Attendance</PageTitle>
+
+<h3>Attendance Tracker</h3>
+
+@if (!AttendanceService.GetRegistrations().Any())
+{
+    <div class="alert alert-info">
+        No registrations available.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Event</th>
+                <th>Present</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var user in AttendanceService.GetRegistrations())
+            {
+                <tr>
+                    <td>@user.Name</td>
+                    <td>@user.Email</td>
+                    <td>@user.Department</td>
+                    <td>@user.EventName</td>
+                    <td>
+                        <InputCheckbox @bind-Value="user.Present" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
